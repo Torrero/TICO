@@ -335,7 +335,6 @@ def _prepare_exported_program(
     if enable_quantization:
         pre_fold_passes: list[PassBase] = []
         if config.get("preserve_embedding_quantization") is True:
-<<<<<<< HEAD
             pre_fold_passes.append(PreserveEmbeddingQuantization())
         # Commute explicit Q/DQ only after layout normalization and boundary
         # protection, before folding attempts to propagate MX blocks through views.
@@ -351,15 +350,6 @@ def _prepare_exported_program(
         PassManager(passes=pre_fold_passes).run(exported_program)
         quantize_graph = PassManager(
             passes=[
-=======
-            quantization_passes.append(PreserveEmbeddingQuantization())
-        # Commute explicit Q/DQ only after layout normalization and boundary
-        # protection, before folding attempts to propagate MX blocks through views.
-        if config.get("move_affine_quantize_before_layout") is True:
-            quantization_passes.append(MoveAffineQuantizeBeforeLayout())
-        quantization_passes.extend(
-            [
->>>>>>> cc7b1c58 ([quantization] Move existing INT16 affine boundaries before MX layouts)
                 FoldQuantOps(),
                 RemoveWeightDequantOp(),
                 PropagateQParamForward(),
